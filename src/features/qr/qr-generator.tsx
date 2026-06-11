@@ -111,7 +111,7 @@ function QRPreview({
     <div className="flex items-center justify-center rounded-2xl border bg-muted/20 p-6">
       <div
         ref={containerRef}
-        className="w-full max-w-90 overflow-hidden rounded-xl p-3 shadow-sm flex justify-center items-center"
+        className="w-full max-w-90 aspect-square overflow-hidden rounded-xl p-3 shadow-sm flex justify-center items-center"
       />
     </div>
   );
@@ -251,10 +251,10 @@ export default function QRGenerator() {
         </div>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-[1.15fr_0.85fr]">
+      <div className="w-full grid gap-6 lg:grid-cols-[1.15fr_0.85fr]">
         {/* Tabs */}
-        <Card className="rounded-2xl col-span-full">
-          <CardHeader className="space-y-3">
+        <Card className="w-full rounded-2xl col-span-full">
+          <CardHeader className="w-full space-y-3">
             <div className="flex items-center justify-between gap-3">
               <div>
                 <CardTitle className="flex items-center gap-2">
@@ -265,8 +265,8 @@ export default function QRGenerator() {
               </div>
             </div>
 
-            <Tabs value={type} onValueChange={(v) => setType(v as QRType)}>
-              <TabsList className="w-full">
+            <Tabs className="w-full" value={type} onValueChange={(v) => setType(v as QRType)}>
+              <TabsList className="w-full flex flex-wrap h-auto data-horizontal:h-auto gap-2 justify-evenly">
                 {QR_TYPES.map((t) => (
                   <TabsTrigger
                     key={t}

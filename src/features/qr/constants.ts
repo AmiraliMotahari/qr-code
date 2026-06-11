@@ -12,7 +12,7 @@ export const QR_TYPES = [
 ] as const;
 
 export const initialForms: QRFormState = {
-  url: "",
+  url: "https://example.com",
   text: "Hello from QR",
   wifi: {
     ssid: "",
